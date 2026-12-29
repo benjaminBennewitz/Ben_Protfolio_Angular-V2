@@ -2424,76 +2424,49 @@
   background: var(--bp-color-surface-solid);
 }
 
-/* Desktop-Komposition: Das Archiv passt mitsamt Section-Padding in einen Viewport. */
-@media (min-width: 1181px) and (min-height: 660px) {
+/* Breites Archiv: sechs Referenzen in zwei Spalten mit Platz für mehr Einträge. */
+@media (min-width: 1181px) {
   .clients {
-    height: 100svh;
-    padding-top: calc(var(--bp-header-height) + clamp(0.5rem, 1.4vh, 1rem));
-    padding-bottom: clamp(0.75rem, 1.8vh, 1.25rem);
+    overflow: visible;
   }
 
   .clients__layout {
-    height: 100%;
-    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-    align-items: center;
-    gap: clamp(1.5rem, 3vw, 3.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vh, 3rem);
   }
 
   .clients__copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
+    align-items: end;
+    gap: clamp(2rem, 5vw, 6rem);
     max-width: none;
-    padding-top: 0;
+  }
+
+  .clients__copy .bp-subtitle {
+    margin-bottom: 0;
   }
 
   .clients__title-reveal {
-    --bp-reveal-title-max-width: 9ch;
+    --bp-reveal-title-max-width: 12ch;
     --bp-reveal-title-size: clamp(4.3rem, 6vw, 7rem);
     --bp-reveal-title-line-height: 0.92;
   }
 
   .clients__title {
-    max-width: 9ch;
+    max-width: 12ch;
     font-size: clamp(4.3rem, 6vw, 7rem);
     line-height: 0.92;
   }
 
-  .clients__archive {
-    display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-    height: min(100%, 38rem);
-    max-height: 100%;
-  }
-
-  .clients__archive-head {
-    min-height: 0;
-    padding: 0.65rem 0.9rem;
-  }
-
-  .clients__archive-path,
-  .clients__archive-foot {
-    padding: 0.5rem 0.9rem;
-  }
-
   .clients__grid {
-    min-height: 0;
-    grid-template-rows: repeat(5, minmax(0, 1fr));
-    padding-inline: 0.65rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+    padding-inline: clamp(1rem, 2vw, 2rem);
   }
 
   .clients__card {
-    min-height: 0;
-    padding: 0.4rem 0.5rem;
-  }
-
-  .clients__body {
-    gap: 0.3rem;
-  }
-
-  .clients__body strong {
-    font-size: clamp(1.4rem, 1.85vw, 2rem);
-  }
-
-  .clients__tag {
-    padding: 0.15rem 0.35rem;
+    min-height: 8.5rem;
   }
 }
 

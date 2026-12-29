@@ -13,7 +13,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/brutalism/assets/img/hero.webp',
       tags: ['Brutalism', 'Editorial', 'Motion', 'HTML / CSS / JS'],
       category: 'editorial',
-      archive: { concept: 'Brutalism / Editorial', subject: 'Festival culture', idea: 'How far can a festival website push visual hierarchy, raw typography and deliberately uncompromising composition?' },
+      archive: { concept: 'Brutalism / Editorial', subject: 'Festival culture', idea: 'Raw typography and hard contrasts give the festival a distinct voice. A clear hierarchy keeps both its attitude and programme easy to grasp.' },
     },
     {
       id: 'whatwesee',
@@ -23,7 +23,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/swiss/assets/images/hero-landscape.webp',
       tags: ['Swiss Style', 'Photography', 'Editorial', 'HTML / CSS / JS'],
       category: 'editorial',
-      archive: { concept: 'Swiss Style / Editorial', subject: 'Photography journal', idea: 'Can a rigorous typographic grid make photography feel more expressive rather than restrictive?' },
+      archive: { concept: 'Swiss Style / Editorial', subject: 'Photography journal', idea: 'A strict grid gives the photographs space and rhythm. By holding the typography back, shifts between images carry more weight.' },
     },
     {
       id: 'ctrl-room',
@@ -33,7 +33,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/ctrl-room/assets/preview.webp',
       tags: ['Y2K', 'Chrome / Plastic', 'Web Audio', 'HTML / CSS / JS'],
       category: 'retro',
-      archive: { concept: 'Y2K / Chrome / Plastic', subject: 'Audiovisual underground culture', idea: 'What happens when the excessive chrome-and-plastic language of the early web becomes a usable cultural platform?' },
+      archive: { concept: 'Y2K / Chrome / Plastic', subject: 'Audiovisual underground culture', idea: 'Chrome and plastic evoke the sensory overload of the early web. Clear navigation and deliberate audio interaction turn that energy into a usable cultural platform.' },
     },
     {
       id: 'type-break',
@@ -43,7 +43,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/type-break/assets/preview.webp',
       tags: ['Kinetic Type', 'Creative Coding', 'Interactive Poster', 'HTML / CSS / JS'],
       category: 'typography',
-      archive: { concept: 'Kinetic Typography', subject: 'Digital manifesto', idea: 'Can typography itself become the interface and lead an entire experience through movement and rhythm?' },
+      archive: { concept: 'Kinetic Typography', subject: 'Digital manifesto', idea: 'Typography carries navigation, drama and content at once. Motion follows reading rhythm so the manifesto works as an interface and stays readable.' },
     },
     {
       id: 'scoop',
@@ -53,7 +53,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/scoop/assets/preview.webp',
       tags: ['Comic Design', 'SVG Animation', 'Illustrator', 'Interactive Shop', 'HTML / CSS / JS'],
       category: 'playful',
-      archive: { concept: 'Comic / Pop Illustration', subject: 'Ice cream shop', idea: 'Can an illustrated comic world still support clear product choices and a playful shopping flow?' },
+      archive: { concept: 'Comic / Pop Illustration', subject: 'Ice cream shop', idea: 'The comic world makes the ice cream shop distinctive; clear product groups and selection states keep shopping understandable. Illustration supports the choice.' },
     },
     {
       id: 'fold',
@@ -63,7 +63,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/fold/assets/preview.webp',
       tags: ['3D CSS', 'Scroll Experience', 'Editorial', 'Vibe Coded'],
       category: 'spatial',
-      archive: { concept: 'CSS 3D / Editorial', subject: 'Perspective experiment', idea: 'How can a simple form, its six sides and the act of scrolling turn layout into a spatial narrative?' },
+      archive: { concept: 'CSS 3D / Editorial', subject: 'Perspective experiment', idea: 'Six cube faces give scrolling a spatial logic. Each turn reveals a new perspective rather than simply showing content in sequence.' },
     },
     {
       id: 'growth',
@@ -73,7 +73,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/growth/assets/preview.webp',
       tags: ['Three.js', 'Procedural Nature', 'Scroll Experience', 'WebGL'],
       category: 'spatial',
-      archive: { concept: 'Procedural WebGL', subject: 'Living ecosystem', idea: 'Can a procedural natural world invite exploration without sacrificing the structure of a website?' },
+      archive: { concept: 'Procedural WebGL', subject: 'Living ecosystem', idea: 'The procedural landscape rewards exploration but needs direction. A guided path keeps the 3D world navigable as a website.' },
     },
     {
       id: 'bentendo',
@@ -83,7 +83,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/bentendo/assets/preview.svg',
       tags: ['Three.js', 'Pixel RPG', 'Web Audio', 'Game Design'],
       category: 'playful',
-      archive: { concept: 'Retro Handheld / Pixel Art', subject: 'Playable browser adventure', idea: 'How convincingly can a fictional handheld merge product presentation, physical interface and an actual playable game?' },
+      archive: { concept: 'Retro Handheld / Pixel Art', subject: 'Playable browser adventure', idea: 'The handheld is more than a shell: controls, presentation and game follow the same device concept. The product image becomes an actual playable experience.' },
     },
     {
       id: 'phase',
@@ -93,7 +93,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/phase/assets/preview.webp',
       tags: ['Generative Art', 'p5.js', 'Canvas', 'Creative Coding'],
       category: 'generative',
-      archive: { concept: 'Generative Art / Creative Coding', subject: 'Organic digital creatures', idea: 'How can mathematical rules become a living, expressive visual system rather than a static animation?' },
+      archive: { concept: 'Generative Art / Creative Coding', subject: 'Organic digital creatures', idea: 'A small set of mathematical rules produces twelve distinct creatures. Differences in behaviour and form make the system feel alive rather than merely decorative.' },
     },
     {
       id: 'dead-air',
@@ -103,7 +103,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/dead-air/assets/preview.webp',
       tags: ['Analog Broadcast', 'CRT / Signal', 'Photography', 'HTML / CSS / JS'],
       category: 'retro',
-      archive: { concept: 'Analog Broadcast / CRT', subject: 'Supernatural coastal transmission', idea: 'Can a believable regional broadcast interface make a photographic landscape feel mysteriously alive through subtle signal interference?' },
+      archive: { concept: 'Analog Broadcast / CRT', subject: 'Supernatural coastal transmission', idea: 'A credible broadcast interface first establishes the place. Small signal disturbances then break that order and create unease without revealing the story too early.' },
     },
     {
       id: 'formic',
@@ -113,7 +113,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/formic/assets/preview.webp',
       tags: ['Generative Art', 'Canvas', 'Behaviour Simulation', 'HTML / CSS / JS'],
       category: 'generative',
-      archive: { concept: 'Generative Behaviour / Creative Coding', subject: 'Ant movement as drawing', idea: 'What happens when autonomous movement becomes the drawing tool and human control is reduced to a few visual parameters?' },
+      archive: { concept: 'Generative Behaviour / Creative Coding', subject: 'Ant movement as drawing', idea: 'Autonomous ant movement draws in place of a preset brush. A few parameters shape the result without removing the system’s own logic.' },
     },
     {
       id: 'terra',
@@ -123,7 +123,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/terra/assets/preview.webp',
       tags: ['Three.js', 'Frosted Glass', 'Procedural Nature', 'WebGL'],
       category: 'spatial',
-      archive: { concept: 'Material / Light / Depth', subject: 'Botanical glass laboratory', idea: 'Can textured glass become a spatial interface that makes proximity, depth and living botanical forms tangible?' },
+      archive: { concept: 'Material / Light / Depth', subject: 'Botanical glass laboratory', idea: 'Textured glass layers light and plants in depth. Its material quality makes proximity tangible and gives the three scenes a shared language.' },
     },
     {
       id: 'teleshop',
@@ -133,7 +133,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/teleshop/assets/preview.svg',
       tags: ['Mail-order Design', 'Live Redesign', 'UI / UX', 'AI Product Photography', 'HTML / CSS / JS'],
       category: 'retro',
-      archive: { concept: 'Mail-order Retro / Contemporary Commerce', subject: 'Fictional teleshop: 1998 → 2026', idea: 'How do layout, imagery and visual hierarchy change our perception of the same products? A fictional 1990s teleshop transforms live into a contemporary store, with staged motion and an anchored UX analysis.' },
+      archive: { concept: 'Mail-order Retro / Contemporary Commerce', subject: 'Fictional teleshop: 1998 → 2026', idea: 'The same products appear first in a 1990s mail-order store and then in a contemporary shop. The direct switch shows how layout, imagery and hierarchy affect trust and choice.' },
     },
     {
       id: 'pon-pulse',
@@ -143,7 +143,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/pon-pulse/assets/preview.webp',
       tags: ['Graffiti', 'Brutalism', 'Kawaii', 'Artist Portrait', 'HTML / CSS / JS'],
       category: 'editorial',
-      archive: { concept: 'Brutalism / Kawaii', subject: 'Fictional graffiti writer Pon Pulse', idea: 'A street-art shop editorial follows PP’s bubble lettering from a concrete piece to a painted railway carriage and her go-to equipment.' },
+      archive: { concept: 'Brutalism / Kawaii', subject: 'Fictional graffiti writer Pon Pulse', idea: 'Bubble lettering connects the artist portrait, mural and product world. That visual signature gives the fictional shop character while keeping the artist’s work central.' },
     },
     {
       id: 'boring-not',
@@ -153,7 +153,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/boring-not/assets/preview.webp',
       tags: ['Memphis', 'Fashion Editorial', 'Brand Design', 'Interactive SVG', 'HTML / CSS / JS'],
       category: 'editorial',
-      archive: { concept: 'Memphis / Fashion Editorial', subject: 'Fictional kidswear label', idea: 'A colorful autumn/winter collection combines fashion photography, playful Memphis graphics and interactive motion without obscuring the products.' },
+      archive: { concept: 'Memphis / Fashion Editorial', subject: 'Fictional kidswear label', idea: 'Memphis shapes and motion bring playfulness to the kidswear. Calmer product areas provide balance so the collection remains recognisable and easy to browse.' },
     },
     {
       id: 'flux-login',
@@ -163,7 +163,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/flux-login/assets/preview.svg',
       tags: ['Liquid Motion', 'Login UI', 'SVG', 'HTML / CSS / JS'],
       category: 'playful',
-      archive: { concept: 'Liquid Motion / Interface', subject: 'Interactive login prototype', idea: 'Can an animated transition between sign-in and registration give a simple interface its own identity without complicating the form?' },
+      archive: { concept: 'Liquid Motion / Interface', subject: 'Interactive login prototype', idea: 'The fluid transition presents sign-in and registration as two states of one interface. On mobile, motion follows the vertical layout so orientation stays clear.' },
     },
     {
       id: 'casa-al-detewitz',
@@ -173,27 +173,27 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       preview: '/design-studies/casa-al-detewitz/assets/preview.webp',
       tags: ['Bauhaus', 'Restaurant Editorial', 'Brand Design', 'HTML / CSS / JS'],
       category: 'editorial',
-      archive: { concept: 'Bauhaus / Restaurant Editorial', subject: 'Fictional Italian–German fine-dining restaurant', idea: 'How can the same geometric design language bring coherence to a restaurant, its interiors, its tasting menu and its website?' },
+      archive: { concept: 'Bauhaus / Restaurant Editorial', subject: 'Fictional Italian–German fine-dining restaurant', idea: 'Geometric Bauhaus forms tie the interior, menu and website into one recognisable identity. The design frames the food without compromising readability.' },
     },
   ]; // Reihenfolge und öffentliche Ziele der Designstudien.
 
 /** Deutsche Karteninhalte; Marken und technische Eigennamen bleiben erhalten. */
 export const DESIGN_STUDY_TRANSLATIONS_DE: Readonly<Record<string, Pick<DesignStudy, 'subtitle' | 'tags' | 'archive'>>> = {
-  'flux-login': { subtitle: 'Ein fließender Login – Interaktionsstudie', tags: ['Flüssige Animation', 'Login-UI', 'SVG', 'HTML / CSS / JS'], archive: { concept: 'Liquid Motion / Interface', subject: 'Interaktiver Login-Prototyp', idea: 'Kann ein animierter Wechsel zwischen Anmeldung und Registrierung einem einfachen Interface Charakter geben, ohne das Formular komplizierter zu machen?' } },
-  'casa-al-detewitz': { subtitle: 'Bauhaus und italienisch-deutsche Sterneküche', tags: ['Bauhaus', 'Restaurant-Editorial', 'Markendesign', 'HTML / CSS / JS'], archive: { concept: 'Bauhaus / Restaurant-Editorial', subject: 'Fiktives italienisch-deutsches Sternerestaurant', idea: 'Wie kann dieselbe geometrische Formensprache einen Gastraum, eine Speisekarte und eine Website als Teile desselben Restaurants erkennbar machen?' } },
-  'boring-not': { subtitle: 'Bunte Kindermode — Herbst / Winter 2026', tags: ['Memphis', 'Fashion-Editorial', 'Markendesign', 'Interaktives SVG', 'HTML / CSS / JS'], archive: { concept: 'Memphis / Fashion-Editorial', subject: 'Fiktives Kindermoden-Label', idea: 'Eine farbenfrohe Herbst-/Winter-Kollektion verbindet Modefotografie, verspielte Memphis-Grafik und interaktive Bewegung, ohne die Produkte aus dem Fokus zu verlieren.' } },
-  'pon-pulse': { subtitle: 'Artist Spotlight — Graffiti von PP', tags: ['Graffiti', 'Brutalismus', 'Kawaii', 'Künstlerporträt', 'HTML / CSS / JS'], archive: { concept: 'Brutalismus / Kawaii', subject: 'Fiktive Graffiti-Writerin Pon Pulse', idea: 'Ein Street-Art-Shop porträtiert PP und zeigt ihr Bubble-Letter-Piece auf Beton, einen bemalten Waggon und ihr Lieblings-Equipment.' } },
-  teleshop: { subtitle: '1998 → 2026 — Gleiche Ware. Neue Regeln.', tags: ['Versandhausgestaltung', 'Live-Redesign', 'UI / UX', 'KI-Produktfotografie', 'HTML / CSS / JS'], archive: { concept: 'Versandhaus-Retro / Modernes Shopdesign', subject: 'Fiktiver Teleshop: 1998 → 2026', idea: 'Wie verändern Raster, Bildsprache und visuelle Hierarchie die Wahrnehmung derselben Produkte? Ein fiktiver 90er-Teleshop verwandelt sich live in einen modernen Shop – mit gestaffelter Bewegung und einer verankerten UX-Analyse.' } },
-  'raw-form': { subtitle: 'Brutalistische Festival-Landingpage', tags: ['Brutalismus', 'Editorial', 'Animation', 'HTML / CSS / JS'], archive: { concept: 'Brutalismus / Editorial', subject: 'Festivalkultur', idea: 'Wie weit darf eine Festivalwebsite visuelle Hierarchie, rohe Typografie und bewusst kompromisslose Komposition ausreizen?' } },
-  whatwesee: { subtitle: 'Fotografie-Journal im Schweizer Stil', tags: ['Schweizer Typografie', 'Fotografie', 'Editorial', 'HTML / CSS / JS'], archive: { concept: 'Schweizer Stil / Editorial', subject: 'Fotografie-Journal', idea: 'Kann ein strenges typografisches Raster Fotografie stärker inszenieren, statt sie einzuengen?' } },
-  'ctrl-room': { subtitle: 'Audiovisuelle Kulturplattform im Y2K-Stil', tags: ['Y2K', 'Chrom / Kunststoff', 'Web Audio', 'HTML / CSS / JS'], archive: { concept: 'Y2K / Chrom / Kunststoff', subject: 'Audiovisuelle Underground-Kultur', idea: 'Was passiert, wenn die überladene Chrom- und Kunststoffästhetik des frühen Webs zur nutzbaren Kulturplattform wird?' } },
-  'type-break': { subtitle: 'Interaktives typografisches Manifest', tags: ['Kinetische Typografie', 'Kreative Programmierung', 'Interaktives Plakat', 'HTML / CSS / JS'], archive: { concept: 'Kinetische Typografie', subject: 'Digitales Manifest', idea: 'Kann Typografie selbst zum Interface werden und ein ganzes Erlebnis durch Bewegung und Rhythmus tragen?' } },
-  scoop: { subtitle: 'Verspielter Eisshop', tags: ['Comic-Design', 'SVG-Animation', 'Illustrator', 'Interaktiver Shop', 'HTML / CSS / JS'], archive: { concept: 'Comic / Pop-Illustration', subject: 'Eisshop', idea: 'Kann eine illustrierte Comicwelt klare Produktentscheidungen und einen spielerischen Einkaufsablauf unterstützen?' } },
-  fold: { subtitle: 'Sechs Seiten. Ein Perspektivexperiment.', tags: ['3D CSS', 'Scroll-Erlebnis', 'Editorial', 'KI-gestützte Entwicklung'], archive: { concept: 'CSS 3D / Editorial', subject: 'Perspektivexperiment', idea: 'Wie werden eine einfache Form, ihre sechs Seiten und das Scrollen zu einer räumlichen Erzählung?' } },
-  growth: { subtitle: 'Eine lebendige Welt – 50 Meter voller Entdeckungen', tags: ['Three.js', 'Prozedurale Natur', 'Scroll-Erlebnis', 'WebGL'], archive: { concept: 'Prozedurales WebGL', subject: 'Lebendiges Ökosystem', idea: 'Kann eine prozedurale Naturwelt zum Erkunden einladen, ohne die Struktur einer Website zu verlieren?' } },
-  phase: { subtitle: 'Ein lebendiger Mikrokosmos – zwölf generative Wesen', tags: ['Generative Kunst', 'p5.js', 'Canvas', 'Kreative Programmierung'], archive: { concept: 'Generative Kunst / Creative Coding', subject: 'Organische digitale Wesen', idea: 'Wie entstehen aus mathematischen Regeln lebendige, ausdrucksstarke visuelle Systeme statt bloßer Animationen?' } },
-  bentendo: { subtitle: 'Ein spielbarer Handheld – DUNGEON WANTED', tags: ['Three.js', 'Pixel-Rollenspiel', 'Web Audio', 'Spieldesign'], archive: { concept: 'Retro-Handheld / Pixel-Art', subject: 'Spielbares Browserabenteuer', idea: 'Wie überzeugend verschmelzen ein fiktiver Handheld, seine Geräteoberfläche und ein tatsächlich spielbares Spiel?' } },
-  'dead-air': { subtitle: 'North Coast Broadcasting System – Signallabor', tags: ['Analog Broadcast', 'CRT / Signal', 'Fotografie', 'HTML / CSS / JS'], archive: { concept: 'Analog Broadcast / CRT', subject: 'Übernatürlicher Küstenfunk', idea: 'Kann ein glaubwürdiges regionales Broadcast-Interface eine fotografische Landschaft durch subtile Signalstörungen geheimnisvoll lebendig erscheinen lassen?' } },
-  'terra': { subtitle: 'Botanisches Lichtlabor – drei lebendige Szenen', tags: ['Three.js', 'Mattglas', 'Prozedurale Natur', 'WebGL'], archive: { concept: 'Material / Licht / Tiefe', subject: 'Botanisches Glaslabor', idea: 'Kann strukturiertes Glas zur räumlichen Schnittstelle werden, die Nähe, Tiefe und lebendige Pflanzenformen spürbar macht?' } },
-  formic: { subtitle: 'Eine lebendige Leinwand – Atelier für Verhaltenskunst', tags: ['Generative Kunst', 'Canvas', 'Verhaltenssimulation', 'HTML / CSS / JS'], archive: { concept: 'Generatives Verhalten / Creative Coding', subject: 'Ameisenbewegung als Zeichnung', idea: 'Was passiert, wenn autonome Bewegung selbst zum Zeichenwerkzeug wird und die menschliche Kontrolle auf wenige visuelle Parameter reduziert ist?' } },
+  'flux-login': { subtitle: 'Ein fließender Login – Interaktionsstudie', tags: ['Flüssige Animation', 'Login-UI', 'SVG', 'HTML / CSS / JS'], archive: { concept: 'Liquid Motion / Interface', subject: 'Interaktiver Login-Prototyp', idea: 'Der fließende Wechsel macht Anmeldung und Registrierung als zwei Zustände desselben Interfaces erlebbar. Auf Mobilgeräten folgt die Bewegung der vertikalen Anordnung, damit die Orientierung erhalten bleibt.' } },
+  'casa-al-detewitz': { subtitle: 'Bauhaus und italienisch-deutsche Sterneküche', tags: ['Bauhaus', 'Restaurant-Editorial', 'Markendesign', 'HTML / CSS / JS'], archive: { concept: 'Bauhaus / Restaurant-Editorial', subject: 'Fiktives italienisch-deutsches Sternerestaurant', idea: 'Geometrische Bauhaus-Formen verbinden Raum, Menü und Website zu einer erkennbaren Identität. Die Gestaltung rahmt das kulinarische Angebot, ohne dessen Lesbarkeit zu verdrängen.' } },
+  'boring-not': { subtitle: 'Bunte Kindermode — Herbst / Winter 2026', tags: ['Memphis', 'Fashion-Editorial', 'Markendesign', 'Interaktives SVG', 'HTML / CSS / JS'], archive: { concept: 'Memphis / Fashion-Editorial', subject: 'Fiktives Kindermoden-Label', idea: 'Memphis-Formen und Bewegung geben der Kindermode Spielfreude. Ruhigere Produktflächen schaffen den nötigen Gegenpol, damit die Kollektion erkennbar und auswählbar bleibt.' } },
+  'pon-pulse': { subtitle: 'Artist Spotlight — Graffiti von PP', tags: ['Graffiti', 'Brutalismus', 'Kawaii', 'Künstlerporträt', 'HTML / CSS / JS'], archive: { concept: 'Brutalismus / Kawaii', subject: 'Fiktive Graffiti-Writerin Pon Pulse', idea: 'Bubble Lettering verbindet Künstlerporträt, Wandbild und Produktwelt. Die visuelle Handschrift gibt dem fiktiven Shop Charakter und hält die Arbeiten der Künstlerin im Mittelpunkt.' } },
+  teleshop: { subtitle: '1998 → 2026 — Gleiche Ware. Neue Regeln.', tags: ['Versandhausgestaltung', 'Live-Redesign', 'UI / UX', 'KI-Produktfotografie', 'HTML / CSS / JS'], archive: { concept: 'Versandhaus-Retro / Modernes Shopdesign', subject: 'Fiktiver Teleshop: 1998 → 2026', idea: 'Dieselben Produkte erscheinen erst als 90er-Versandhaus und dann als moderner Shop. Der direkte Wechsel macht sichtbar, warum Raster, Bildsprache und Hierarchie Vertrauen und Auswahl beeinflussen.' } },
+  'raw-form': { subtitle: 'Brutalistische Festival-Landingpage', tags: ['Brutalismus', 'Editorial', 'Animation', 'HTML / CSS / JS'], archive: { concept: 'Brutalismus / Editorial', subject: 'Festivalkultur', idea: 'Rohe Typografie und harte Kontraste geben dem Festival eine eigenständige Stimme. Die Hierarchie bleibt bewusst klar, damit Haltung und Programm zugleich erfassbar sind.' } },
+  whatwesee: { subtitle: 'Fotografie-Journal im Schweizer Stil', tags: ['Schweizer Typografie', 'Fotografie', 'Editorial', 'HTML / CSS / JS'], archive: { concept: 'Schweizer Stil / Editorial', subject: 'Fotografie-Journal', idea: 'Das strenge Raster gibt den Fotografien Ruhe und Rhythmus. Gerade weil die Typografie zurücktritt, können Bildwechsel und Motive stärker wirken.' } },
+  'ctrl-room': { subtitle: 'Audiovisuelle Kulturplattform im Y2K-Stil', tags: ['Y2K', 'Chrom / Kunststoff', 'Web Audio', 'HTML / CSS / JS'], archive: { concept: 'Y2K / Chrom / Kunststoff', subject: 'Audiovisuelle Underground-Kultur', idea: 'Chrom und Kunststoff zitieren die Reizüberflutung des frühen Webs. Klare Navigation und gezielte Audiointeraktion übersetzen diese Energie in eine benutzbare Kulturplattform.' } },
+  'type-break': { subtitle: 'Interaktives typografisches Manifest', tags: ['Kinetische Typografie', 'Kreative Programmierung', 'Interaktives Plakat', 'HTML / CSS / JS'], archive: { concept: 'Kinetische Typografie', subject: 'Digitales Manifest', idea: 'Typografie übernimmt Navigation, Dramaturgie und Inhalt zugleich. Bewegung folgt dem Leserhythmus, damit das Manifest als Interface funktioniert und lesbar bleibt.' } },
+  scoop: { subtitle: 'Verspielter Eisshop', tags: ['Comic-Design', 'SVG-Animation', 'Illustrator', 'Interaktiver Shop', 'HTML / CSS / JS'], archive: { concept: 'Comic / Pop-Illustration', subject: 'Eisshop', idea: 'Die Comicwelt macht den Eisshop unverwechselbar; klare Produktgruppen und Auswahlzustände halten den Einkauf verständlich. Illustration unterstützt hier die Entscheidung.' } },
+  fold: { subtitle: 'Sechs Seiten. Ein Perspektivexperiment.', tags: ['3D CSS', 'Scroll-Erlebnis', 'Editorial', 'KI-gestützte Entwicklung'], archive: { concept: 'CSS 3D / Editorial', subject: 'Perspektivexperiment', idea: 'Sechs Würfelseiten geben dem Scrollen eine räumliche Logik. Jede Drehung enthüllt einen neuen Blickwinkel, statt Inhalte nur nacheinander einzublenden.' } },
+  growth: { subtitle: 'Eine lebendige Welt – 50 Meter voller Entdeckungen', tags: ['Three.js', 'Prozedurale Natur', 'Scroll-Erlebnis', 'WebGL'], archive: { concept: 'Prozedurales WebGL', subject: 'Lebendiges Ökosystem', idea: 'Die prozedurale Landschaft belohnt Entdeckung, braucht aber Orientierung. Ein geführter Weg hält die 3D-Welt als Website navigierbar.' } },
+  phase: { subtitle: 'Ein lebendiger Mikrokosmos – zwölf generative Wesen', tags: ['Generative Kunst', 'p5.js', 'Canvas', 'Kreative Programmierung'], archive: { concept: 'Generative Kunst / Creative Coding', subject: 'Organische digitale Wesen', idea: 'Wenige mathematische Regeln erzeugen zwölf eigenständige Wesen. Ihre Unterschiede entstehen aus Verhalten und Form, damit das System lebendig wirkt statt nur dekorativ zu animieren.' } },
+  bentendo: { subtitle: 'Ein spielbarer Handheld – DUNGEON WANTED', tags: ['Three.js', 'Pixel-Rollenspiel', 'Web Audio', 'Spieldesign'], archive: { concept: 'Retro-Handheld / Pixel-Art', subject: 'Spielbares Browserabenteuer', idea: 'Der Handheld ist mehr als eine Hülle: Bedienelemente, Präsentation und Spiel folgen derselben Geräteidee. So wird aus dem Produktbild ein tatsächlich spielbares Erlebnis.' } },
+  'dead-air': { subtitle: 'North Coast Broadcasting System – Signallabor', tags: ['Analog Broadcast', 'CRT / Signal', 'Fotografie', 'HTML / CSS / JS'], archive: { concept: 'Analog Broadcast / CRT', subject: 'Übernatürlicher Küstenfunk', idea: 'Ein glaubwürdiges Broadcast-Interface schafft zuerst Vertrauen in den Ort. Erst kleine Signalstörungen brechen diese Ordnung und tragen das Unheimliche, ohne die Geschichte vorwegzunehmen.' } },
+  'terra': { subtitle: 'Botanisches Lichtlabor – drei lebendige Szenen', tags: ['Three.js', 'Mattglas', 'Prozedurale Natur', 'WebGL'], archive: { concept: 'Material / Licht / Tiefe', subject: 'Botanisches Glaslabor', idea: 'Strukturiertes Glas staffelt Licht und Pflanzen in der Tiefe. Die Materialwirkung macht räumliche Nähe erfahrbar und gibt den drei Szenen eine gemeinsame Sprache.' } },
+  formic: { subtitle: 'Eine lebendige Leinwand – Atelier für Verhaltenskunst', tags: ['Generative Kunst', 'Canvas', 'Verhaltenssimulation', 'HTML / CSS / JS'], archive: { concept: 'Generatives Verhalten / Creative Coding', subject: 'Ameisenbewegung als Zeichnung', idea: 'Autonome Ameisenbewegung zeichnet statt eines vorgegebenen Pinsels. Wenige Parameter geben Einfluss auf das Ergebnis, ohne die Eigenlogik des Systems zu verlieren.' } },
 };

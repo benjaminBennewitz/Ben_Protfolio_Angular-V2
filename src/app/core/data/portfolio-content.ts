@@ -275,13 +275,14 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
     clients: {
       eyebrow: 'Referenzen / Realisiert',
       title: 'Gebaut. Im Einsatz.',
-      subtitle: 'Veröffentlichte Referenzen zeigen unterschiedliche Kontexte und technische Anforderungen – ergänzend zu den ausführlichen Case Studies.',
+      subtitle: 'Veröffentlichte Websites für unterschiedliche Zielgruppen: vom schnellen Zugang zu einer Dienstleistung bis zum verständlichen Lernen ohne Anmeldung.',
       items: [
         { name: 'glashelden24.de', url: 'https://glashelden24.de', label: 'Website / Direkt, schlank, schnell', stack: ['HTML', 'JavaScript', 'CSS'] },
         { name: 'Sk-uvgele.de', url: 'https://sk-uvgele.de', label: 'Unternehmen / WordPress-Präsenz', stack: ['WordPress', 'Elementor', 'HTML', 'CSS'] },
         { name: 'beautynailresort.de', url: 'https://beautynailresort.de', label: 'Wellness & Spa / Website + Shop', stack: ['WordPress', 'WooCommerce', 'Elementor', 'HTML', 'CSS'] },
         { name: 'KGV1925', url: '/angular-projects/1925/', label: 'Kleingartenverein / Angular + Mini-CMS', stack: ['Angular', 'Django', 'REST API', 'PostgreSQL'] },
         { name: 'praxis-perspektiefe.de', url: 'https://praxis-perspektiefe.de', label: 'Psychotherapie / Individuelle Website', stack: ['Angular', 'SCSS', 'TypeScript'] },
+        { name: 'hunde-sachkundetrainer.de', url: 'https://hunde-sachkundetrainer.de/nrw/', label: 'Sachkundetrainer NRW / Lernen ohne Anmeldung', stack: ['HTML', 'CSS', 'JavaScript'] },
       ],
       stackLabel: 'Technologien',
       visitLabel: 'Referenz öffnen',
@@ -847,13 +848,14 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
     clients: {
       eyebrow: 'References / Published',
       title: 'Built. In use.',
-      subtitle: 'Published references across different contexts and technical requirements – alongside the in-depth case studies.',
+      subtitle: 'Published websites for different audiences, from quick access to a service to learning without an account.',
       items: [
         { name: 'glashelden24.de', url: 'https://glashelden24.de', label: 'Website / Direct, lean, fast', stack: ['HTML', 'JavaScript', 'CSS'] },
         { name: 'Sk-uvgele.de', url: 'https://sk-uvgele.de', label: 'Company / WordPress presence', stack: ['WordPress', 'Elementor', 'HTML', 'CSS'] },
         { name: 'beautynailresort.de', url: 'https://beautynailresort.de', label: 'Wellness & Spa / Website + shop', stack: ['WordPress', 'WooCommerce', 'Elementor', 'HTML', 'CSS'] },
         { name: 'KGV1925', url: '/angular-projects/1925/', label: 'Allotment association / Angular + mini CMS', stack: ['Angular', 'Django', 'REST API', 'PostgreSQL'] },
         { name: 'praxis-perspektiefe.de', url: 'https://praxis-perspektiefe.de', label: 'Psychotherapy / Custom website', stack: ['Angular', 'SCSS', 'TypeScript'] },
+        { name: 'hunde-sachkundetrainer.de', url: 'https://hunde-sachkundetrainer.de/nrw/', label: 'Dog knowledge trainer NRW / Learning without sign-up', stack: ['HTML', 'CSS', 'JavaScript'] },
       ],
       stackLabel: 'Technologies',
       visitLabel: 'Open reference',

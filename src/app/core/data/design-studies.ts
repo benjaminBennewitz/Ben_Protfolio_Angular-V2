@@ -156,6 +156,16 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
       archive: { concept: 'Memphis / Fashion Editorial', subject: 'Fictional kidswear label', idea: 'A colorful autumn/winter collection combines fashion photography, playful Memphis graphics and interactive motion without obscuring the products.' },
     },
     {
+      id: 'flux-login',
+      name: 'FLUX/IN',
+      subtitle: 'A Liquid Login — Interaction Study',
+      href: '/design-studies/flux-login/',
+      preview: '/design-studies/flux-login/assets/preview.svg',
+      tags: ['Liquid Motion', 'Login UI', 'SVG', 'HTML / CSS / JS'],
+      category: 'playful',
+      archive: { concept: 'Liquid Motion / Interface', subject: 'Interactive login prototype', idea: 'Can an animated transition between sign-in and registration give a simple interface its own identity without complicating the form?' },
+    },
+    {
       id: 'casa-al-detewitz',
       name: 'Casa al Detewitz',
       subtitle: 'Bauhaus Fine Dining — Italian–German Cuisine',
@@ -169,6 +179,7 @@ export const DESIGN_STUDIES: readonly DesignStudy[] = [ // Reihenfolge und öffe
 
 /** Deutsche Karteninhalte; Marken und technische Eigennamen bleiben erhalten. */
 export const DESIGN_STUDY_TRANSLATIONS_DE: Readonly<Record<string, Pick<DesignStudy, 'subtitle' | 'tags' | 'archive'>>> = {
+  'flux-login': { subtitle: 'Ein fließender Login – Interaktionsstudie', tags: ['Flüssige Animation', 'Login-UI', 'SVG', 'HTML / CSS / JS'], archive: { concept: 'Liquid Motion / Interface', subject: 'Interaktiver Login-Prototyp', idea: 'Kann ein animierter Wechsel zwischen Anmeldung und Registrierung einem einfachen Interface Charakter geben, ohne das Formular komplizierter zu machen?' } },
   'casa-al-detewitz': { subtitle: 'Bauhaus und italienisch-deutsche Sterneküche', tags: ['Bauhaus', 'Restaurant-Editorial', 'Markendesign', 'HTML / CSS / JS'], archive: { concept: 'Bauhaus / Restaurant-Editorial', subject: 'Fiktives italienisch-deutsches Sternerestaurant', idea: 'Wie kann dieselbe geometrische Formensprache einen Gastraum, eine Speisekarte und eine Website als Teile desselben Restaurants erkennbar machen?' } },
   'boring-not': { subtitle: 'Bunte Kindermode — Herbst / Winter 2026', tags: ['Memphis', 'Fashion-Editorial', 'Markendesign', 'Interaktives SVG', 'HTML / CSS / JS'], archive: { concept: 'Memphis / Fashion-Editorial', subject: 'Fiktives Kindermoden-Label', idea: 'Eine farbenfrohe Herbst-/Winter-Kollektion verbindet Modefotografie, verspielte Memphis-Grafik und interaktive Bewegung, ohne die Produkte aus dem Fokus zu verlieren.' } },
   'pon-pulse': { subtitle: 'Artist Spotlight — Graffiti von PP', tags: ['Graffiti', 'Brutalismus', 'Kawaii', 'Künstlerporträt', 'HTML / CSS / JS'], archive: { concept: 'Brutalismus / Kawaii', subject: 'Fiktive Graffiti-Writerin Pon Pulse', idea: 'Ein Street-Art-Shop porträtiert PP und zeigt ihr Bubble-Letter-Piece auf Beton, einen bemalten Waggon und ihr Lieblings-Equipment.' } },

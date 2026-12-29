@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a20">
+  <meta name="description" content="FLUX/IN – eine interaktive Designstudie über fließende Übergänge in einem Login-Interface.">
+  <title>FLUX/IN — Liquid Login</title>
+  <link rel="canonical" href="https://b2folio.de/design-studies/flux-login/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLUX/IN — Liquid Login">
+  <meta property="og:description" content="Ein Login, der zwischen zwei Zuständen fließt.">
+  <meta property="og:image" content="https://b2folio.de/design-studies/flux-login/assets/preview.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#login">Zum Formular</a>
+  <div class="shell">
+    <main id="login">
+      <section class="stage" aria-label="Interaktiver Login-Demonstrator">
+        <div class="auth-card" id="auth-card">
+          <svg class="liquid" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="liquid-path" d="M0 0 H470 Q500 150 470 310 Q440 470 470 620 H0 Z"/></svg>
+          <div class="flow-bubble flow-bubble-large" aria-hidden="true"><span class="bubble-surface"></span></div>
+          <div class="flow-bubble flow-bubble-medium" aria-hidden="true"><span class="bubble-surface"></span></div>
+          <div class="flow-bubble flow-bubble-small" aria-hidden="true"><span class="bubble-surface"></span></div>
+          <div class="visual" aria-hidden="true">
+            <div class="visual-top"><span class="visual-logo">◕ FLUX/IN</span><span class="visual-id">01 / 02</span></div>
+            <div class="visual-copy"><span class="visual-rule"></span><p class="visual-kicker" id="visual-kicker">WILLKOMMEN ZURÜCK</p><h2 id="visual-title">Schön, dich<br>wiederzusehen<span>.</span></h2><p id="visual-description">Dein Raum ist bereit. Ein Klick und du bist drin.</p></div>
+          </div>
+          <div class="form-side">
+            <div class="form-top"><span class="form-sparkle" aria-hidden="true">✳</span></div>
+            <div class="form-inner">
+              <div class="form-heading"><h1 id="form-title">Melde dich an<span>.</span></h1><p id="form-description">Gut, dass du wieder da bist.</p></div>
+              <form id="auth-form">
+                <div class="name-field" id="name-field" hidden><label for="name">DEIN NAME</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Wie heißt du?" minlength="2" disabled></div>
+                <div class="field"><label for="email">E-MAIL-ADRESSE</label><input id="email" name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required></div>
+                <div class="field"><label for="password">PASSWORT</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Mindestens 8 Zeichen" minlength="8" required><button class="reveal" type="button" id="reveal" aria-label="Passwort anzeigen" aria-pressed="false">ZEIGEN</button></div></div>
+                <button class="submit" type="submit"><span id="submit-label">Anmelden</span></button>
+              </form>
+              <div class="switch-line"><span id="switch-question">Neu hier?</span><button type="button" id="switch-mode">Konto erstellen</button></div>
+            </div>
+            <div class="form-bottom"><span>DESIGNED TO FLOW</span><span>© B² 2026</span></div>
+          </div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer><p>FLUX/IN ist eine Designstudie zum fließenden Wechsel zwischen Anmeldung und Registrierung. Das Formular ist eine Demo ohne Datenübertragung.</p><a href="/archive/">ZUM ARCHIV ↗</a></footer>
+  </div>
+</body>
+</html>

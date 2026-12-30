@@ -26,6 +26,11 @@ export const routes: Routes = [
     title: 'Design Archive | Design. Code. Repeat.',
   },
   {
+    path: 'projects/dein-fussabdruck',
+    redirectTo: 'projects/bentendo',
+    pathMatch: 'full',
+  },
+  {
     path: 'projects/:slug',
     loadComponent: () => import('./pages/project-detail-page/project-detail-page.component').then((component) => component.ProjectDetailPageComponent),
     title: 'Projekt | Benjamin Bennewitz Portfolio',

@@ -48,21 +48,15 @@ describe('PORTFOLIO_TRANSLATIONS', () => {
     expect(english.notFoundPage.sitemapGroups).toHaveLength(german.notFoundPage.sitemapGroups.length);
   });
 
-  it.each(SUPPORTED_LANGUAGES)('führt Dein Fußabdruck statt des alten Browsergames für %s', (language) => {
+  it.each(SUPPORTED_LANGUAGES)('führt Bentendo statt der pausierten Ökosystem-Simulation für %s', (language) => {
     const projects = PORTFOLIO_PROJECTS[language];
     const slugs = projects.map((project) => project.slug);
-
-    expect(slugs).toContain('dein-fussabdruck');
-    expect(slugs).not.toContain('html5-browser-game');
-  });
-
-  it.each(SUPPORTED_LANGUAGES)('hält Fußabdruck gesperrt und Globi Flow veröffentlicht für %s', (language) => {
-    const projects = PORTFOLIO_PROJECTS[language];
-    const footprint = projects.find((project) => project.slug === 'dein-fussabdruck');
+    const bentendo = projects.find((project) => project.slug === 'bentendo');
     const globiFlow = projects.find((project) => project.slug === 'blutanalyse');
 
-    expect(footprint?.availability).toBe('coming-soon');
-    expect(globiFlow?.availability).toBeUndefined();
+    expect(slugs).toContain('bentendo');
+    expect(slugs).not.toContain('dein-fussabdruck');
+    expect(bentendo?.liveDemo?.url).toBe('/design-studies/bentendo/');
     expect(globiFlow?.liveDemo?.status).toBe('available');
     expect(globiFlow?.liveDemo?.githubUrl).toBe('https://github.com/benjaminBennewitz/Globi-Flow.git');
   });

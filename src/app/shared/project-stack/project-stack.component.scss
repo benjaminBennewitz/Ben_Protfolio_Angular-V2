@@ -158,6 +158,43 @@
   --stack-on-accent: var(--bp-color-on-accent-lime);
 }
 
+.project-stack__panel[data-project='bentendo'] {
+  --stack-accent: #7633b8;
+  --stack-accent-text: #cf91ff;
+  --stack-on-accent: #ffffff;
+  --stack-secondary-accent: #c3ff30;
+  --bp-color-accent: #7633b8;
+  --bp-color-accent-hover: #64269f;
+}
+
+.project-stack__panel[data-project='bentendo'] .project-stack__tags li,
+.project-stack__panel[data-project='bentendo'] .project-stack__number {
+  border-color: #b6ef2a;
+  background: #b6ef2a;
+  color: #141322;
+}
+
+.project-stack__panel[data-project='bentendo'] .bp-button--accent {
+  background: #7633b8;
+  color: #ffffff;
+}
+
+.project-stack__panel[data-project='bentendo'] .bp-button--accent:hover,
+.project-stack__panel[data-project='bentendo'] .bp-button--accent:focus-visible {
+  background: #64269f;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .project-stack__panel[data-project='bentendo'] .bp-button--accent:is(:hover, :focus-visible) > *,
+:host-context(:root[data-theme='dark']) .project-stack__panel[data-project='bentendo'] .bp-button--accent:is(:hover, :focus-visible) > * {
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .project-stack__panel[data-project='bentendo'],
+:host-context(:root[data-theme='light']) .project-stack__panel[data-project='bentendo'] {
+  --stack-accent-text: #6727a7;
+}
+
 .project-stack__panel[data-project='blutanalyse'] {
   --stack-accent: #ff4d63;
   --stack-accent-text: #ff4d63;
@@ -421,13 +458,13 @@
   --paper-land-y: calc(clamp(-102px, -6.4vw, -72px) - 70px);
   --paper-arc-lift: clamp(118px, 13vw, 162px);
   position: absolute;
-  left: calc(clamp(1.2rem, 5vw, 5.8rem) + 470px);
-  bottom: clamp(5rem, 14vh, 8.6rem);
+  left: 0;
+  bottom: -2rem;
   z-index: 5;
   width: clamp(310px, 34vw, 470px);
   height: clamp(145px, 22vh, 220px);
   pointer-events: none;
-  transform: translateY(-80px);
+  transform: translateY(100px);
 }
 
 .project-stack__trash-bin {
@@ -929,7 +966,7 @@
 
   .project-stack__trash-scene {
     left: 1rem;
-    bottom: 1.6rem;
+    bottom: 0;
     width: min(86vw, 360px);
   }
 }

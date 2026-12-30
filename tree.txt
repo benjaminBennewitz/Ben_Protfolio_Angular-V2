@@ -452,6 +452,8 @@ folio/
 │   │   │   ├── project-stack/
 │   │   │   │   ├── analysis-sticker-success.webp
 │   │   │   │   ├── arm.webp
+│   │   │   │   ├── bentendo-graffiti.png
+│   │   │   │   ├── bentendo-ready.png
 │   │   │   │   ├── blood-drop-halftone.webp
 │   │   │   │   ├── bomb.webp
 │   │   │   │   ├── boom.webp

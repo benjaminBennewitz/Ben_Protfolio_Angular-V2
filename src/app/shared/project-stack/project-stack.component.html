@@ -21,18 +21,6 @@
     </div>
     }
 
-    @if (project.slug === 'kanban-klon') {
-    <div class="project-stack__trash-scene" [class.is-landed]="project3PaperLanded()">
-      <img class="project-stack__trash-bin" src="assets/images/project-stack/trash-red.webp" alt="" width="360"
-        height="486" loading="lazy" decoding="async" aria-hidden="true" />
-      <button class="project-stack__trash-paper" type="button" [disabled]="project3PaperLanded()"
-        (click)="triggerProject3PaperFlight($event)" [attr.aria-label]="labels.trashPaperLabel">
-        <img src="assets/images/project-stack/paper-crumpled-pink.webp" alt="" width="240" height="239" loading="lazy"
-          decoding="async" />
-      </button>
-    </div>
-    }
-
     @if (index === 0) {
     <div class="project-stack__decor" aria-hidden="true">
       <img class="project-stack__decor-asset project-stack__decor-asset--shocked"
@@ -79,6 +67,17 @@
       <bp-project-visual [project]="project" [large]="true" [hideAssets]="project.slug === 'kanban-klon'"
         [showTaskStatus]="project.slug === 'kanban-klon'" [taskStatusSaved]="project3SuccessVisible()"
         [labels]="labels" />
+      @if (project.slug === 'kanban-klon') {
+      <div class="project-stack__trash-scene" [class.is-landed]="project3PaperLanded()">
+        <img class="project-stack__trash-bin" src="assets/images/project-stack/trash-red.webp" alt="" width="360"
+          height="486" loading="lazy" decoding="async" aria-hidden="true" />
+        <button class="project-stack__trash-paper" type="button" [disabled]="project3PaperLanded()"
+          (click)="triggerProject3PaperFlight($event)" [attr.aria-label]="labels.trashPaperLabel">
+          <img src="assets/images/project-stack/paper-crumpled-pink.webp" alt="" width="240" height="239" loading="lazy"
+            decoding="async" />
+        </button>
+      </div>
+      }
 
     </div>
 

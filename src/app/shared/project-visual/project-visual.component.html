@@ -13,18 +13,6 @@
       <strong>online</strong>
     </div>
 
-    @if (isFootprintProject()) {
-    <div class="visual__ecosystem" aria-hidden="true">
-      <span class="visual__ecosystem-orbit visual__ecosystem-orbit--lake"><i>SEE</i></span>
-      <span class="visual__ecosystem-orbit visual__ecosystem-orbit--bog"><i>MOOR</i></span>
-      <span class="visual__ecosystem-orbit visual__ecosystem-orbit--forest"><i>WALD</i></span>
-      <span class="visual__ecosystem-node visual__ecosystem-node--one"></span>
-      <span class="visual__ecosystem-node visual__ecosystem-node--two"></span>
-      <span class="visual__ecosystem-node visual__ecosystem-node--three"></span>
-      <strong>CAUSE → TIME → EFFECT</strong>
-    </div>
-    }
-
     @if (primaryAssetSrc(); as primaryAsset) {
     @if (isEyeInteractive()) {
     <button class="visual__asset-button visual__asset-button--eye" type="button" [class.is-hurt]="isEyeHurt()"
@@ -37,7 +25,7 @@
         loading="lazy" decoding="async" />
       }
     </button>
-    } @else {
+    } @else if (project.slug !== 'bentendo') {
     <img class="visual__asset visual__asset--primary" [src]="primaryAsset" alt=""
       [attr.width]="assetWidth(primaryAsset)" [attr.height]="assetHeight(primaryAsset)" loading="lazy"
       decoding="async" />
@@ -84,6 +72,24 @@
 
     <div class="visual__type">{{ project.type }}</div>
   </div>
+
+  @if (project.slug === 'bentendo' && primaryAssetSrc(); as handheldSrc) {
+  <div class="visual__handheld" [class.is-booting]="handheldState() === 'booting'"
+    [class.is-on]="handheldState() === 'on'">
+    <img class="visual__handheld-blank" [src]="handheldSrc" alt="" [attr.width]="assetWidth(handheldSrc)"
+      [attr.height]="assetHeight(handheldSrc)" loading="lazy" decoding="async" />
+    <img class="visual__handheld-ready" src="assets/images/project-stack/bentendo-ready.png" alt=""
+      width="1312" height="1199" loading="eager" decoding="async" />
+    <button class="visual__handheld-power" type="button" [disabled]="handheldState() === 'booting'"
+      [attr.aria-label]="handheldPowerLabel()" [attr.aria-pressed]="handheldState() === 'on'"
+      (click)="toggleHandheldPower()">
+      <svg viewBox="0 0 1312 1199" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <circle class="visual__handheld-power-target" cx="1080" cy="280" r="145" />
+        <circle class="visual__handheld-power-marker" cx="1080" cy="280" r="22" />
+      </svg>
+    </button>
+  </div>
+  }
 
   @if (isBloodAnalysisProject()) {
   <div class="visual__blood-stage" [class.is-active]="isBloodArmVisible()" [class.is-running]="isBloodRunning()"

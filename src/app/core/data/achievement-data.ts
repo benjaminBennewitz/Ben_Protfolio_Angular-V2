@@ -16,6 +16,7 @@ export const ACHIEVEMENT_DEFINITIONS: readonly AchievementDefinition[] = [ // Fe
   { id: 'sugar-covered', icon: 'cookie', category: 'project' },
   { id: 'eye-poke', icon: 'visibility', category: 'project' },
   { id: 'bomb-defused', icon: 'explosion', category: 'project' },
+  { id: 'bentendo-ready', icon: 'sports_esports', category: 'project' },
   { id: 'trash-dunk', icon: 'delete', category: 'project' },
   { id: 'blood-complete', icon: 'hematology', category: 'project' },
   { id: 'cta-contact', icon: 'arrow_outward', category: 'contact' },
@@ -69,6 +70,11 @@ export const ACHIEVEMENT_TRANSLATIONS: Record<PortfolioLanguage, Record<Achievem
       title: 'Boom-Management',
       description: '"Kabuuum" <- Onomatopoesie.',
       hint: 'Ich glaube, du hast den Knall nicht gehört.',
+    },
+    'bentendo-ready': {
+      title: 'Systemstart',
+      description: 'Du hast den Handheld eingeschaltet.',
+      hint: 'Dieses Gerät wartet auf ein Lebenszeichen.',
     },
     'trash-dunk': {
       title: 'Papierkorb-Korb',
@@ -152,6 +158,11 @@ export const ACHIEVEMENT_TRANSLATIONS: Record<PortfolioLanguage, Record<Achievem
       title: 'Boom Management',
       description: '"Kaboom" <- onomatopoeia.',
       hint: 'I think you did not hear the bang.',
+    },
+    'bentendo-ready': {
+      title: 'System Boot',
+      description: 'You turned on the handheld.',
+      hint: 'This device is waiting for a sign of life.',
     },
     'trash-dunk': {
       title: 'Trash Dunk',

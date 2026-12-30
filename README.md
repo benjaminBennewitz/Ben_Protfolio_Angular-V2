@@ -90,7 +90,7 @@ The goal is a website that remains technically controlled while making a strong 
 | Project | Focus |
 | --- | --- |
 | **Intranet** | Modular Angular and Django platform with apps, roles, permissions, communication, and automation |
-| **Dein Fußabdruck** | Interactive web and game project featuring simulation, animation, and gameplay logic |
+| **BENTENDO™ / DUNGEON WANTED** | Playable 3D handheld and pixel RPG focused on game design and object-oriented separation of device and game systems |
 | **Carly Managed** | Project management application with boards, tasks, live synchronization, and gamification |
 | **Globi Flow** | Published local lab-report assistance system with OCR, review workflows, hardened upload isolation, controlled knowledge content, and patient reports · [Live Demo](https://globi-flow-demo.b2folio.de/) · [Frontend](https://github.com/benjaminBennewitz/Globi-Flow.git) |
 | **Graphic Design Catalog** | Editorial design catalog with a reader, gallery, and creative project presentation |
@@ -148,9 +148,9 @@ An interactive manifesto about pressure, destruction, and creative transformatio
 
 ### BENTENDO™ / DUNGEON WANTED
 
-**OOP and 3D study.** BENTENDO combines a simulated handheld with a playable Canvas RPG to explore object-oriented composition, state ownership, and cooperation between device, input, display, audio, and game systems. The nostalgic visual setting gives the technical experiment a concrete purpose.
+**Case study and standalone game prototype.** BENTENDO combines a simulated handheld with a playable Canvas RPG to explore object-oriented composition, state ownership, and cooperation between device, input, display, audio, and game systems. The nostalgic visual setting gives the technical experiment a concrete purpose.
 
-[Study README](src/design-studies/bentendo/README.md) · [Open study](https://b2folio.de/design-studies/bentendo/)
+[Case study](https://b2folio.de/projects/bentendo) · [Prototype README](src/design-studies/bentendo/README.md) · [Play](https://b2folio.de/design-studies/bentendo/)
 
 ### PHASE.
 

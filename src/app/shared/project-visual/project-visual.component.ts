@@ -45,6 +45,11 @@ export class ProjectVisualComponent implements AfterViewInit, OnDestroy {
 
   @Input() labels?: ProjectsContent;                                                                                               // Übersetzte ARIA-Labels für interaktive Projektassets.
 
+  /** Zugängliche Beschriftung für den Ein- und Ausschalter des Handhelds. */
+  readonly handheldPowerLabel = () => this.handheldState() === 'on'
+    ? this.labels?.handheldPowerOffLabel ?? 'Handheld ausschalten'
+    : this.labels?.handheldPowerOnLabel ?? 'Handheld einschalten';
+
   /** Zugängliche Beschriftung für das interaktive Auge. */
   readonly eyeButtonLabel = () => this.labels?.eyeButtonLabel ?? 'Auge anstupsen';
 
@@ -53,6 +58,9 @@ export class ProjectVisualComponent implements AfterViewInit, OnDestroy {
 
   /** Zugängliche Beschriftung für die Blutanalyse-Interaktion. */
   readonly bloodButtonLabel = () => this.labels?.bloodButtonLabel ?? 'Dashboard starten';
+
+  readonly handheldState = signal<'off' | 'booting' | 'on'>('off');                                                    // Sichtbarer Zustand des Handheld-Displays.
+  private handheldBootTimer: ReturnType<typeof setTimeout> | null = null;                                          // Abschluss des kurzen Systemstarts.
 
   private readonly eyeResetDelayMs = 2800;                                                                                         // Dauer, bis Auge und Träne wieder zurückgesetzt werden.
   private readonly bombChargeDelayMs = 4000;                                                                                       // Dauer der Bomben-Countdown-Animation.
@@ -75,10 +83,12 @@ export class ProjectVisualComponent implements AfterViewInit, OnDestroy {
   private readonly visualAssetMap: Readonly<Record<string, readonly string[]>> = {                                                 // Zuordnung dekorativer Halftone-Assets zu den Projekt-Slugs.
     intranet: ['assets/images/project-stack/eyeball-green.webp', 'assets/images/project-stack/bomb.webp'],
     'kanban-klon': ['assets/images/project-stack/trash-red.webp', 'assets/images/project-stack/paper-crumpled-pink.webp'],
+    bentendo: ['assets/images/project-stack/bentendo-graffiti.png'],
     'grafikdesign-katalog': ['assets/images/project-stack/thumb-lime.webp'],
   };
 
   private readonly visualAssetSizeMap: Readonly<Record<string, VisualAssetSize>> = {                                               // Native Assetgrößen für dynamische Bildquellen.
+    'assets/images/project-stack/bentendo-graffiti.png': { width: 1312, height: 1199 },
     'assets/images/project-stack/eyeball-green.webp': { width: 240, height: 366 },
     'assets/images/project-stack/eyball-green-hurt.webp': { width: 847, height: 1250 },
     'assets/images/project-stack/bomb.webp': { width: 360, height: 374 },
@@ -103,6 +113,27 @@ export class ProjectVisualComponent implements AfterViewInit, OnDestroy {
     this.clearEyeTimer();
     this.clearBombTimers();
     this.clearBloodTimers();
+    if (this.handheldBootTimer !== null) clearTimeout(this.handheldBootTimer);
+  }
+
+  /** Schaltet das Handheld ein oder aus und vergibt die Trophäe beim ersten Start. */
+  toggleHandheldPower(): void {
+    if (this.handheldState() === 'booting') return;
+    if (this.handheldState() === 'on') {
+      this.handheldState.set('off');
+      return;
+    }
+
+    this.handheldState.set('booting');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionDisabled = document.documentElement.dataset['motion'] === 'off'
+      || document.documentElement.dataset['motion'] === 'reduced'
+      || document.documentElement.dataset['neuro'] === 'true';
+    this.handheldBootTimer = setTimeout(() => {
+      this.handheldState.set('on');
+      this.achievementService.unlock('bentendo-ready');
+      this.handheldBootTimer = null;
+    }, reducedMotion || motionDisabled ? 0 : 640);
   }
 
   /** Liefert das primäre Asset der Projektvorschau. */
@@ -141,7 +172,7 @@ export class ProjectVisualComponent implements AfterViewInit, OnDestroy {
 
   /** Gibt an, ob die Preview interaktive Assets enthält. */
   hasInteractiveAssets(): boolean {
-    return this.isIntranetProject() || this.isBloodAnalysisProject();
+    return this.isIntranetProject() || this.isBloodAnalysisProject() || this.project.slug === 'bentendo';
   }
 
   /** Liefert das Status-Asset für die Carly-Preview. */
@@ -182,11 +213,6 @@ export class ProjectVisualComponent implements AfterViewInit, OnDestroy {
   /** Gibt an, ob die Boom-Grafik sichtbar ist. */
   isBombBoom(): boolean {
     return this.bombState() === 'boom';
-  }
-
-  /** Gibt an, ob die Ökosystem-Simulation gerendert wird. */
-  isFootprintProject(): boolean {
-    return this.project.slug === 'dein-fussabdruck';
   }
 
   /** Gibt an, ob die Blutanalyse-Variante gerendert wird. */

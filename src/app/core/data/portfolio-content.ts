@@ -182,11 +182,11 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
     },
     projectsIntro: {
       eyebrow: 'Case Studies',
-      title: 'Experimente, Systeme und echte Lösungen.',
+      title: 'Ideen, Systeme und digitale Erlebnisse.',
       subtitle: '',
       introText: [
-        'Die Projekte zeigen unterschiedliche Seiten meiner Arbeit: produktive Business-Apps, interaktive Simulationen, Datenoberflächen, Automatisierung und Gestaltungssysteme.',
-        'Jedes Projekt hat einen anderen Schwerpunkt: mal steht Architektur im Vordergrund, mal Interaktion, mal Datenlogik und mal die reine Bildwirkung. Zusammen ergeben sie einen Querschnitt aus Dingen, die funktionieren müssen, aber trotzdem Persönlichkeit haben dürfen.',
+        'Ich entwickle digitale Produkte, in denen Technik und Gestaltung zusammenarbeiten: von modularen Business-Anwendungen bis zu interaktiven Spielen und visuellen Experimenten.',
+        'Jede Case Study zeigt eine andere Herausforderung – skalierbare Architektur, klare Datenflüsse oder ein Erlebnis, das im Kopf bleibt.',
       ],
       homeBackLabel: 'Zurück zur Experience',
       dialogTitle: 'project_index.exe',
@@ -216,6 +216,8 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
       techStackAriaLabel: 'Techstack des Projekts',
       previewAriaLabel: 'Weitere Projekte',
       trashPaperLabel: 'Papier in den Papierkorb werfen',
+      handheldPowerOnLabel: 'Handheld einschalten',
+      handheldPowerOffLabel: 'Handheld ausschalten',
       typewriterLabel: 'Simulierter Dateiname',
       eyeButtonLabel: 'Auge anstupsen',
       bombButtonLabel: 'Bombe zünden',
@@ -494,7 +496,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
           title: 'CASE_STUDIES',
           links: [
             { label: 'Intranet', href: '/projects/intranet' },
-            { label: 'Dein Fußabdruck', href: '/projects/dein-fussabdruck' },
+            { label: 'BENTENDO™', href: '/projects/bentendo' },
             { label: 'Kanban-Klon', href: '/projects/kanban-klon' },
             { label: 'Globi Flow', href: '/projects/blutanalyse' },
             { label: 'Design Archiv', href: '/projects/grafikdesign-katalog' },
@@ -561,7 +563,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
         {
           title: 'Case Studies', links: [
             { label: 'Intranet', href: '/projects/intranet' },
-            { label: 'Dein Fußabdruck', href: '/projects/dein-fussabdruck' },
+            { label: 'BENTENDO™', href: '/projects/bentendo' },
             { label: 'Kanban-Klon', href: '/projects/kanban-klon' },
             { label: 'Globi Flow', href: '/projects/blutanalyse' },
             { label: 'Design Archiv', href: '/projects/grafikdesign-katalog' },
@@ -755,11 +757,11 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
     },
     projectsIntro: {
       eyebrow: 'Case Studies',
-      title: 'Experiments, systems and real solutions.',
+      title: 'Ideas, systems and digital experiences.',
       subtitle: '',
       introText: [
-        'The projects show different sides of my work: productive business apps, interactive simulations, data interfaces, automation and design systems.',
-        'Each project has a different focus: sometimes architecture, sometimes interaction, sometimes data logic and sometimes pure visual impact. Together they form a cross-section of things that need to work, but can still have personality.',
+        'I build digital products where technology and design work together: from modular business applications to interactive games and visual experiments.',
+        'Each case study tackles a different challenge, from scalable architecture and clear data flows to an experience that stays with you.',
       ],
       homeBackLabel: 'Back to the experience',
       dialogTitle: 'project_index.exe',
@@ -789,6 +791,8 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
       techStackAriaLabel: 'Project tech stack',
       previewAriaLabel: 'More projects',
       trashPaperLabel: 'Throw paper into the trash bin',
+      handheldPowerOnLabel: 'Turn handheld on',
+      handheldPowerOffLabel: 'Turn handheld off',
       typewriterLabel: 'Simulated filename',
       eyeButtonLabel: 'Poke the eye',
       bombButtonLabel: 'Ignite the bomb',
@@ -1067,7 +1071,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
           title: 'CASE_STUDIES',
           links: [
             { label: 'Intranet', href: '/projects/intranet' },
-            { label: 'Dein Fußabdruck', href: '/projects/dein-fussabdruck' },
+            { label: 'BENTENDO™', href: '/projects/bentendo' },
             { label: 'Kanban Clone', href: '/projects/kanban-klon' },
             { label: 'Globi Flow', href: '/projects/blutanalyse' },
             { label: 'Design Archive', href: '/projects/grafikdesign-katalog' },
@@ -1134,7 +1138,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLanguage, PortfolioBaseCont
         {
           title: 'Case Studies', links: [
             { label: 'Intranet', href: '/projects/intranet' },
-            { label: 'Dein Fußabdruck', href: '/projects/dein-fussabdruck' },
+            { label: 'BENTENDO™', href: '/projects/bentendo' },
             { label: 'Kanban Clone', href: '/projects/kanban-klon' },
             { label: 'Globi Flow', href: '/projects/blutanalyse' },
             { label: 'Design Archive', href: '/projects/grafikdesign-katalog' },

@@ -41,6 +41,8 @@ export interface ProjectsContent {
   readonly techStackAriaLabel: string;     // Zugängliche Beschriftung der Technologieliste.
   readonly previewAriaLabel: string;       // Zugängliche Beschriftung der Projektvorschau.
   readonly trashPaperLabel: string;        // Zugängliche Beschriftung der Papierkorb-Interaktion.
+  readonly handheldPowerOnLabel: string;  // Zugängliche Beschriftung des Handheld-Einschalters.
+  readonly handheldPowerOffLabel: string; // Zugängliche Beschriftung des Handheld-Ausschalters.
   readonly typewriterLabel: string;        // Zugängliche Beschriftung der Schreibmaschinen-Interaktion.
   readonly eyeButtonLabel: string;         // Zugängliche Beschriftung für das interaktive Auge.
   readonly bombButtonLabel: string;        // Zugängliche Beschriftung für die interaktive Bombe.

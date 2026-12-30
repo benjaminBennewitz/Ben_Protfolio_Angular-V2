@@ -14,6 +14,7 @@ export type AchievementId =
   | 'sugar-covered'
   | 'eye-poke'
   | 'bomb-defused'
+  | 'bentendo-ready'
   | 'trash-dunk'
   | 'blood-complete'
   | 'cta-contact'

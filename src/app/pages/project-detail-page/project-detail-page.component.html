@@ -1,6 +1,8 @@
 <!-- src/app/pages/project-detail-page/project-detail-page.component.html -->
 <main class="project-detail bp-scroll-main" [attr.data-project]="project()?.slug ?? null">
   @if (project(); as activeProject) {
+  @let de = languageService.language() === 'de';
+  @let intranet = activeProject.slug === 'intranet';
   <article>
     <header class="project-detail__hero bp-section">
       @if (activeProject.catalogShowcase) {
@@ -19,7 +21,7 @@
             <span>{{ content().projectsIntro.overviewLabel }}</span>
           </a>
 
-          <p class="bp-eyebrow project-detail__hero-kicker">B² · {{ activeProject.kicker }}</p>
+          <p class="bp-eyebrow project-detail__hero-kicker">B² · {{ intranet ? (de ? '7 Apps + Verwaltung' : '7 apps + administration') : activeProject.kicker }}</p>
           <h1 class="bp-title project-detail__hero-title">
             @if (activeProject.titleLines; as titleLines) {
             @for (line of titleLines; track line) {
@@ -29,15 +31,20 @@
             {{ activeProject.name }}
             }
           </h1>
-          <p class="bp-subtitle project-detail__hero-summary">{{ activeProject.summary }}</p>
+          <p class="bp-subtitle project-detail__hero-summary">{{ intranet ? (de ? 'Es begann mit einer Produktionsliste auf Papier. Heute verbindet das Intranet sieben eigenständige Apps über gemeinsame Rechte und Auftragsdaten.' : 'It started with a paper production schedule. Today the intranet connects seven independent apps through shared permissions and order data.') : activeProject.summary }}</p>
 
-          <ul class="project-detail__hero-tags" [attr.aria-label]="content().projectsIntro.techStackAriaLabel">
+          @if (activeProject.slug !== 'intranet') {
+          <ul class="project-detail__hero-tags"  [attr.aria-label]="content().projectsIntro.techStackAriaLabel">
             @for (stack of activeProject.techStack; track stack) {
             <li>
               <span>{{ stack }}</span>
             </li>
             }
           </ul>
+
+          } @else {
+          <p class="bp-eyebrow">Full-Stack · {{ activeProject.year }} · Angular / Django</p>
+          }
 
           <div class="project-detail__hero-actions">
             <a class="bp-button bp-button--accent" [routerLink]="['/projects', activeProject.slug]"
@@ -60,7 +67,30 @@
           </div>
         </div>
 
-        @if (!activeProject.catalogShowcase) {
+        @if (intranet) {
+        <div class="fleet">
+          <div class="rig">
+            <div class="monitor">
+              <div class="display">
+                @for (screen of previewScreens(); track $index; let i = $index) {
+                  <img [src]="screen?.image" [alt]="screen?.alt ?? ''" [class.on]="previewIndex() === i"
+                    [attr.aria-hidden]="previewIndex() !== i">
+                }
+              </div>
+              <span aria-hidden="true">B² // INTRA_OS</span>
+            </div>
+            <img class="eye" src="assets/images/project-stack/eyeball-green.webp" alt="">
+            <span class="channel" aria-hidden="true">CH_0{{ previewIndex() + 1 }} ▰▰▰</span>
+          </div>
+          <div class="switches" role="group" [attr.aria-label]="de ? 'Ansicht wählen' : 'Choose view'">
+            @for (screen of previewScreens(); track $index; let i = $index) {
+              <button type="button" [attr.aria-pressed]="previewIndex() === i" (click)="previewIndex.set(i)">
+                0{{ i + 1 }} / {{ i === 1 ? 'Projects' : screen?.title }}
+              </button>
+            }
+          </div>
+        </div>
+        } @else if (!activeProject.catalogShowcase) {
         <div class="project-detail__hero-stage" [attr.aria-label]="content().projectsIntro.previewAriaLabel">
           @if (activeProject.boardShowcase; as boardShowcase) {
           <div class="project-detail__task-cloud" [attr.aria-label]="boardShowcase.boardLabel">
@@ -246,115 +276,16 @@
       </div>
     </header>
 
-    @if (activeProject.telemetry) {
-    <bp-project-telemetry [project]="activeProject" />
-    }
-
-    @if (activeProject.slug !== 'grafikdesign-katalog') {
-    <section class="project-detail__highlights bp-section" aria-labelledby="project-highlights-title" bpReveal>
-      <div class="bp-container project-detail__signals">
-        <p class="bp-eyebrow">{{ content().projectsIntro.highlightsEyebrow }}</p>
-        <h2 id="project-highlights-title">{{ content().projectsIntro.highlightsTitle }}</h2>
-
-        @if ((activeProject.technicalHighlights?.length ?? 0) > 0) {
-        <div class="project-detail__highlight-grid">
-          @for (highlight of activeProject.technicalHighlights ?? []; track highlight.title; let index = $index) {
-          <article class="project-detail__highlight-card project-detail__animated-item bp-card"
-            [style.--reveal-index]="index" bpReveal>
-            <span class="material-symbols-outlined" aria-hidden="true">{{ highlight.icon }}</span>
-            <h3>{{ highlight.title }}</h3>
-            <p>{{ highlight.text }}</p>
-          </article>
-          }
-        </div>
-        } @else {
-        <div class="project-detail__highlight-grid">
-          @for (highlight of activeProject.highlights; track highlight; let index = $index) {
-          <article class="project-detail__highlight-card project-detail__animated-item bp-card"
-            [style.--reveal-index]="index" bpReveal>
-            <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
-            <h3>{{ highlight }}</h3>
-          </article>
-          }
-        </div>
-        }
-
-        @if (!activeProject.telemetry && activeProject.metrics.length) {
-        <div class="project-detail__metric-strip" [attr.aria-label]="content().projectsIntro.metricsLabel" bpReveal>
-          @for (metric of activeProject.metrics; track metric.label; let index = $index) {
-          <article class="project-detail__metric project-detail__animated-item" [style.--reveal-index]="index" bpReveal>
-            <span class="material-symbols-outlined" aria-hidden="true">data_object</span>
-            <strong>{{ metric.value }}</strong>
-            <div>
-              <h3>{{ metric.label }}</h3>
-              <p>{{ metric.text }}</p>
-            </div>
-          </article>
-          }
-        </div>
-        }
-      </div>
-    </section>
-    }
-
-    <section class="project-detail__info bp-section">
-      <div class="bp-container project-detail__info-grid">
-        <aside class="project-detail__meta bp-card" [attr.aria-label]="content().projectsIntro.metaAriaLabel" bpReveal>
-          <dl>
-            <div>
-              <dt>{{ content().projectsIntro.typeLabel }}</dt>
-              <dd>{{ activeProject.type }}</dd>
-            </div>
-            <div>
-              <dt>{{ content().projectsIntro.yearLabel }}</dt>
-              <dd>{{ activeProject.year }}</dd>
-            </div>
-            <div>
-              <dt>{{ content().projectsIntro.stackLabel }}</dt>
-              <dd>{{ activeProject.techStack.join(' · ') }}</dd>
-            </div>
-          </dl>
-        </aside>
-
-        <div class="project-detail__copy" bpReveal>
-          <section>
-            <h2>{{ content().projectsIntro.descriptionLabel }}</h2>
-            <p>{{ activeProject.description }}</p>
-          </section>
-          <section>
-            <h2>{{ content().projectsIntro.goalLabel }}</h2>
-            <p>{{ activeProject.goal }}</p>
-            <ul>
-              @for (requirement of activeProject.requirements; track requirement) {
-              <li>{{ requirement }}</li>
-              }
-            </ul>
-          </section>
-          <section>
-            <h2>{{ content().projectsIntro.roleLabel }}</h2>
-            <p>{{ activeProject.role }}</p>
-          </section>
-        </div>
-      </div>
-    </section>
-
+    <ng-template #architecture>
     @if (activeProject.architecture?.length) {
     <section id="project-deep-dive"
-      [class]="'project-detail__mode bp-section project-detail__mode--' + activeProject.detailMode" bpReveal>
+      [class]="'project-detail__mode bp-section project-detail__mode--' + activeProject.detailMode">
       <div class="bp-container">
         <div class="project-detail__section-head">
-          <p class="bp-eyebrow">{{ content().projectsIntro.caseStudyLabel }}</p>
+          <p class="bp-eyebrow">{{ content().projectsIntro.architectureLabel }}</p>
           <h2>{{ content().projectsIntro.insightsLabel }}</h2>
         </div>
-
         <section class="project-detail__architecture" [attr.aria-label]="content().projectsIntro.architectureLabel">
-          <div class="project-detail__architecture-head">
-            <h3>{{ content().projectsIntro.architectureLabel }}</h3>
-            @if (content().projectsIntro.architectureHint) {
-            <p>{{ content().projectsIntro.architectureHint }}</p>
-            }
-          </div>
-
           <div class="project-detail__map">
             <div class="project-detail__blueprint-frame">
               <div class="project-detail__blueprint-scroll">
@@ -518,12 +449,12 @@
                 </div>
               </div>
             </div>
-            <article class="project-detail__map-detail bp-dos-window" bpReveal aria-live="polite">
+            <article class="project-detail__map-detail bp-dos-window" aria-live="polite">
               <div class="bp-dos-window__bar">
                 <span>inspect_system.map</span>
-                <span class="project-detail__window-close" aria-hidden="true">×</span>
+                <span class="project-detail__window-close" aria-hidden="true">■</span>
               </div>
-              <div class="bp-dos-window__body project-detail__map-detail-body">
+              <div class="bp-dos-window__body project-detail__map-detail-body" tabindex="0" role="region" [attr.aria-label]="activeArchitectureNode().label">
                 <p class="bp-eyebrow">{{ activeArchitectureNode().role }}</p>
                 <h3>{{ activeArchitectureNode().label }}</h3>
                 <p>{{ activeArchitectureNode().text }}</p>
@@ -540,6 +471,107 @@
       </div>
     </section>
     }
+
+    </ng-template>
+
+    @if (activeProject.slug === 'intranet') {
+    <bp-intranet-story id="intranet-story" [project]="activeProject" (zoom)="openGalleryLightbox($event)">
+      <ng-container [ngTemplateOutlet]="architecture" />
+    </bp-intranet-story>
+    } @else {
+    @if (activeProject.telemetry) {
+    <bp-project-telemetry [project]="activeProject" />
+    }
+
+    @if (activeProject.slug !== 'grafikdesign-katalog') {
+    <section class="project-detail__highlights bp-section" aria-labelledby="project-highlights-title" bpReveal>
+      <div class="bp-container project-detail__signals">
+        <p class="bp-eyebrow">{{ content().projectsIntro.highlightsEyebrow }}</p>
+        <h2 id="project-highlights-title">{{ content().projectsIntro.highlightsTitle }}</h2>
+
+        @if ((activeProject.technicalHighlights?.length ?? 0) > 0) {
+        <div class="project-detail__highlight-grid">
+          @for (highlight of activeProject.technicalHighlights ?? []; track highlight.title; let index = $index) {
+          <article class="project-detail__highlight-card project-detail__animated-item bp-card"
+            [style.--reveal-index]="index" bpReveal>
+            <span class="material-symbols-outlined" aria-hidden="true">{{ highlight.icon }}</span>
+            <h3>{{ highlight.title }}</h3>
+            <p>{{ highlight.text }}</p>
+          </article>
+          }
+        </div>
+        } @else {
+        <div class="project-detail__highlight-grid">
+          @for (highlight of activeProject.highlights; track highlight; let index = $index) {
+          <article class="project-detail__highlight-card project-detail__animated-item bp-card"
+            [style.--reveal-index]="index" bpReveal>
+            <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+            <h3>{{ highlight }}</h3>
+          </article>
+          }
+        </div>
+        }
+
+        @if (!activeProject.telemetry && activeProject.metrics.length) {
+        <div class="project-detail__metric-strip" [attr.aria-label]="content().projectsIntro.metricsLabel" bpReveal>
+          @for (metric of activeProject.metrics; track metric.label; let index = $index) {
+          <article class="project-detail__metric project-detail__animated-item" [style.--reveal-index]="index" bpReveal>
+            <span class="material-symbols-outlined" aria-hidden="true">data_object</span>
+            <strong>{{ metric.value }}</strong>
+            <div>
+              <h3>{{ metric.label }}</h3>
+              <p>{{ metric.text }}</p>
+            </div>
+          </article>
+          }
+        </div>
+        }
+      </div>
+    </section>
+    }
+
+    <section class="project-detail__info bp-section">
+      <div class="bp-container project-detail__info-grid">
+        <aside class="project-detail__meta bp-card" [attr.aria-label]="content().projectsIntro.metaAriaLabel" bpReveal>
+          <dl>
+            <div>
+              <dt>{{ content().projectsIntro.typeLabel }}</dt>
+              <dd>{{ activeProject.type }}</dd>
+            </div>
+            <div>
+              <dt>{{ content().projectsIntro.yearLabel }}</dt>
+              <dd>{{ activeProject.year }}</dd>
+            </div>
+            <div>
+              <dt>{{ content().projectsIntro.stackLabel }}</dt>
+              <dd>{{ activeProject.techStack.join(' · ') }}</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div class="project-detail__copy" bpReveal>
+          <section>
+            <h2>{{ content().projectsIntro.descriptionLabel }}</h2>
+            <p>{{ activeProject.description }}</p>
+          </section>
+          <section>
+            <h2>{{ content().projectsIntro.goalLabel }}</h2>
+            <p>{{ activeProject.goal }}</p>
+            <ul>
+              @for (requirement of activeProject.requirements; track requirement) {
+              <li>{{ requirement }}</li>
+              }
+            </ul>
+          </section>
+          <section>
+            <h2>{{ content().projectsIntro.roleLabel }}</h2>
+            <p>{{ activeProject.role }}</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <ng-container [ngTemplateOutlet]="architecture" />
 
     @if (activeProject.capabilities; as capabilities) {
     <section class="project-detail__capabilities bp-section" bpReveal>
@@ -1054,6 +1086,8 @@
       </div>
     </section>
     }
+    }
+
     }
 
     @if (activeGalleryLightboxItem(); as lightboxItem) {

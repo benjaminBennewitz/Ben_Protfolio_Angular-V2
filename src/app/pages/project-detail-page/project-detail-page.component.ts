@@ -18,6 +18,8 @@ import { CarlyMascotPreviewComponent } from '../../shared/carly-mascot-preview/c
 import { LanguageService } from '../../core/services/language.service';
 import { AchievementService } from '../../core/services/achievement.service';
 import { SeoService } from '../../core/services/seo.service';
+import { NgTemplateOutlet } from '@angular/common';
+import { IntranetStoryComponent } from './intranet-story.component';
 import { CatalogFlow } from './catalog-flow';
 import { CatalogReader } from './catalog-reader';
 
@@ -25,7 +27,7 @@ import { CatalogReader } from './catalog-reader';
 @Component({
   selector: 'bp-project-detail-page',
   standalone: true,
-  imports: [RouterLink, RevealOnScrollDirective, SystemDialogComponent, ProjectTelemetryComponent, CarlyMascotPreviewComponent],
+  imports: [RouterLink, NgTemplateOutlet, IntranetStoryComponent, RevealOnScrollDirective, SystemDialogComponent, ProjectTelemetryComponent, CarlyMascotPreviewComponent],
   templateUrl: './project-detail-page.component.html',
   styleUrls: [
     './project-detail-page.component.scss',
@@ -36,7 +38,7 @@ import { CatalogReader } from './catalog-reader';
 })
 export class ProjectDetailPageComponent implements OnDestroy {
   private readonly route = inject(ActivatedRoute);                                             // Aktive Route mit Projekt-Slug.
-  private readonly languageService = inject(LanguageService);                                  // Sprachservice für Inhalte.
+  readonly languageService = inject(LanguageService);                                  // Sprachservice für Inhalte.
   private readonly seoService = inject(SeoService);                                            // SEO-Service für Detailseiten-Meta-Daten.
   private readonly achievementService = inject(AchievementService);                            // Achievement-Service für geschlossene MS-DOS-Fenster.
   private lightboxScrollTop = 0;                                                               // Scrollposition vor dem Öffnen der Lightbox.
@@ -105,6 +107,11 @@ export class ProjectDetailPageComponent implements OnDestroy {
     }
   );
 
+  /** Auswahl der drei Originalansichten im Intranet-Hero. */
+  readonly previewIndex = signal(0);
+  readonly previewScreens = computed(() => ['intranet-dashboard', 'projects-board', 'document-share']
+    .map(file => this.project()?.gallery.find(item => item.image?.endsWith('/' + file + '.webp'))));
+
   readonly activeAppModule = computed<ProjectAppModule | undefined>(             // Aktive App-Karte im Hero mit Fallback auf die erste Karte.
     /** Aktive App-Karte im Hero mit Fallback auf die erste Karte. */
     () => {
@@ -133,6 +140,10 @@ export class ProjectDetailPageComponent implements OnDestroy {
     () => {
 
       const project = this.project(); // Aktives Projekt für Zustandswechsel oder Metadaten.
+
+      if (project?.slug === 'intranet') {
+        return 'intranet-story';
+      }
 
       if (project?.boardShowcase) {
         return 'project-board-workflow';

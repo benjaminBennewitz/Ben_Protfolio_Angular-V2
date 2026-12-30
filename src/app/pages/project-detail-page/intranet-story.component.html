@@ -1,0 +1,178 @@
+<section class="wrap intro origin">
+  <div>
+    <p class="bp-eyebrow">01 / {{ de() ? 'Ausgangslage' : 'Context' }}</p>
+    <h2>{{ de() ? 'Was kommt als Nächstes in die Produktion?' : 'What goes into production next?' }}</h2>
+    <img class="paper" src="assets/images/project-stack/paper-crumpled-pink.webp" alt="" loading="lazy">
+  </div>
+  <div>
+    <p>{{ de() ? 'Auf der Papierliste stand, was produziert werden sollte. Welche Position gerade lief, welche Teilmenge schon fertig war und wie lange der Rest dauern würde, musste das Team erfragen.' : 'The paper schedule listed what needed producing. To find out which item was in progress, how much was complete and how long the rest would take, people had to ask around.' }}</p>
+    <p>{{ de() ? 'Ich habe deshalb beim einzelnen Auftrag angefangen. Positionen, Teilmengen und Bearbeitungszeiten sollten zusammenbleiben, auch wenn eine neue Auftragsdatei eintrifft.' : 'I started with the individual order. Items, partial quantities and processing times needed to stay together even when a revised order file arrived.' }}</p>
+    <p class="decision">{{ de() ? 'Mit der ersten Reklamation ändert sich die Frage. Jetzt zählt, was bei diesem Auftrag passiert ist und wer den Fall prüft. Dafür braucht auch die Qualitätssicherung Zugriff auf den Auftragskontext.' : 'A complaint changes the question. What happened on this order and who is investigating it? Quality assurance needs access to the order context too.' }}</p>
+  </div>
+
+</section>
+<section class="wrap atlas">
+  <p class="bp-eyebrow">02 / {{ de() ? 'Systemverbund' : 'Platform' }}</p>
+  <h2>{{ de() ? 'Sieben Apps und eine gemeinsame Verwaltung' : 'Seven apps and shared administration' }}</h2>
+  <p>{{ de() ? 'Die Anwendungen teilen Anmeldung, Navigation und Benachrichtigungen. Welche davon im Menü erscheinen, hängt vom jeweiligen Konto ab. Wähle eine App, um ihre Aufgabe im Verbund zu sehen.' : 'The apps share sign-in, navigation and notifications. Each account sees the apps it can access. Select an app to explore its role.' }}</p>
+  <div class="directory">
+    <div role="group" [attr.aria-label]="de() ? 'Anwendung auswählen' : 'Choose application'">
+      @for (app of apps(); track app.id; let i = $index) {
+        <button type="button" [attr.aria-pressed]="selected() === app.id" (click)="selected.set(app.id)">
+          <span>{{ app.id === 'admin' ? '+' : '0' + (i + 1) }}</span>{{ app.title }}
+          <span aria-hidden="true">↗</span>
+        </button>
+      }
+    </div>
+    <div class="readout" aria-live="polite">
+      @for (app of [selectedApp()]; track app.id) {
+        <div>
+          @if (preview(); as screen) {
+            <button type="button" class="view" (click)="zoom.emit(screen.index)" [attr.aria-label]="(de() ? 'Vergrößern – ' : 'Enlarge – ') + app.title">
+              <img [src]="screen.item.image" [alt]="screen.item.alt" loading="lazy">
+            </button>
+          } @else {
+            <div class="sketch">
+              <span class="material-symbols-outlined" aria-hidden="true">{{ app.icon }}</span>
+              @switch (app.id) {
+                @case ('complaints') { <b>{{ de() ? 'Auftrag → Prüfung → Fallhistorie' : 'Order → Review → Case history' }}</b> }
+                @case ('inventory') { <b>{{ de() ? 'Kundengebinde / Firmengebinde' : 'Customer / Company containers' }}</b> }
+                @case ('analysis') { <b>{{ de() ? 'Kurztest → Langzeittest → Vergleich' : 'Short test → Long test → Comparison' }}</b> }
+              }
+            </div>
+          }
+          <h3>{{ app.title }}</h3>
+          <p>{{ app.text }}</p>
+          @if (preview(); as screen) { <p>{{ screen.item.text }}</p> }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap intro transfer">
+    <div>
+      <p class="bp-eyebrow">02.1 / {{ de() ? 'Beispielfall' : 'Example' }}</p>
+      <h2>{{ de() ? 'Produktion fertig. Reklamation offen.' : 'Production complete. Complaint open.' }}</h2>
+      <p>{{ de() ? 'Ein Kunde meldet nach der Auslieferung einen Mangel. Die Qualitätssicherung übernimmt den Auftragsbezug aus der Produktionsplanung und ergänzt Fotos, Prüfergebnisse und die Fallhistorie.' : 'A customer reports a defect after delivery. Quality assurance takes the order reference from production and adds photos, findings and a case history.' }}</p>
+      <p>{{ de() ? 'Ein gemeinsames Statusfeld würde aus einem abgeschlossenen Auftrag wieder offene Arbeit für die Produktion machen. Deshalb führen beide Apps ihren eigenen Status.' : 'One shared status would put a completed order back on the production schedule. Each app therefore tracks its own status.' }}</p>
+    </div>
+    <div class="ticket" [class.linked]="complaintOpen()">
+      <strong>AU_042 / {{ de() ? 'Demoauftrag' : 'Sample order' }}</strong>
+      <div>{{ de() ? 'Produktion' : 'Production' }} <b>✓ {{ de() ? 'Abgeschlossen' : 'Complete' }}</b></div>
+      <div aria-live="polite">{{ de() ? 'Reklamation' : 'Complaint' }}
+        <b>{{ complaintOpen() ? (de() ? 'AU_042 · Offen' : 'AU_042 · Open') : '—' }}</b>
+      </div>
+      <button type="button" (click)="complaintOpen.set(!complaintOpen())">
+        {{ complaintOpen() ? (de() ? '↺ Beispiel zurücksetzen' : '↺ Reset example') : (de() ? '+ Reklamation anlegen' : '+ Log complaint') }}
+      </button>
+    </div>
+  </div>
+</section>
+<section class="sequence wrap">
+  <div class="stage">
+    <div class="device" [attr.data-view]="current()">
+      @let active = steps()[current()];
+      <button class="screen" type="button" (click)="zoom.emit(active.index)"
+        [attr.aria-label]="(de() ? 'Vergrößern – ' : 'Enlarge – ') + active.image.title">
+        @for (step of steps(); track step.file; let i = $index) {
+          <img [src]="step.image.image" [alt]="step.image.alt" [attr.aria-hidden]="current() !== i"
+            [class.visible]="current() === i" loading="lazy" decoding="async">
+        }
+        <span class="marker" [style.left.%]="active.x" [style.top.%]="active.y" aria-hidden="true"></span>
+      </button>
+      <div class="base"></div>
+    </div>
+    <div class="caption"><span>0{{ current() + 1 }} / 0{{ steps().length }}</span>{{ active.copy[0] }}
+      <span class="material-symbols-outlined" aria-hidden="true">zoom_in</span>
+    </div>
+  </div>
+  <div>
+    @for (step of steps(); track step.file; let i = $index) {
+      <article class="step" [attr.data-index]="i">
+        <p class="bp-eyebrow">03.0{{ i + 1 }} / {{ step.copy[0] }}</p>
+        <h3>{{ step.copy[1] }}</h3>
+        <p>{{ step.copy[2] }}</p>
+        <p class="decision">{{ step.copy[3] }}</p>
+      </article>
+    }
+  </div>
+</section>
+<section class="wrap intro kernel">
+  <div>
+    <p class="bp-eyebrow">04 / {{ de() ? 'Architektur' : 'Architecture' }}</p>
+    <h2>{{ de() ? 'Was gehört in den gemeinsamen Kern?' : 'What belongs in the shared core?' }}</h2>
+    <p>{{ de() ? 'Ich kann das Aufgabenboard ändern, ohne dafür die Produktionsansicht umzubauen. Der Preis für die getrennten Angular-Frontends liegt an den Schnittstellen. Wenn sich der gemeinsame Login ändert, müssen alle Apps damit umgehen können.' : 'I can change the board independently of production. Separate Angular frontends require coordination at their boundaries. When the shared sign-in changes, every app must handle it.' }}</p>
+  </div>
+  <div class="trace">
+    <div class="tabs">
+      @for (item of layers(); track $index; let i = $index) {
+        <button type="button" [attr.aria-pressed]="layer() === i" (click)="layer.set(i)">{{ item[0] }}</button>
+      }
+    </div>
+    <div aria-live="polite">
+      @for (item of [layers()[layer()]]; track item[0]) {
+        <div class="trace-copy">
+          <strong>{{ ['JWT / API', 'POSTGRESQL / OUTBOX', 'CHANNELS / CELERY'][layer()] }}</strong>
+          <div class="bus" aria-hidden="true">
+            <span class="material-symbols-outlined">{{ ['admin_panel_settings', 'factory', 'hub'][layer()] }}</span>
+            <i></i><span class="material-symbols-outlined">{{ ['lock', 'database', 'stream'][layer()] }}</span>
+            <i></i><span class="material-symbols-outlined">{{ ['verified_user', 'view_kanban', 'deployed_code'][layer()] }}</span>
+          </div>
+          <h3>{{ item[1] }}</h3>
+          <p>{{ item[2] }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+<ng-content />
+<section class="wrap archive">
+  <p class="bp-eyebrow">05 / {{ de() ? 'Einblicke' : 'Screens' }}</p>
+  <h2>{{ de() ? 'Die Anwendungen im Detail' : 'Inside the applications' }}</h2>
+  <p>{{ project().liveDemo?.text }}</p>
+  <div class="strip">
+    @for (item of project().gallery; track item.image; let i = $index) {
+      <button type="button" (click)="zoom.emit(i)">
+        <img [src]="item.image" alt="" loading="lazy" decoding="async">
+        {{ i + 1 }} / {{ item.title }} ↗
+      </button>
+    }
+  </div>
+</section>
+<section class="wrap intro work">
+  <div>
+    <p class="bp-eyebrow">06 / {{ de() ? 'Mein Beitrag' : 'My contribution' }}</p>
+    <h2>Full-Stack · {{ project().year }}</h2>
+    <p>{{ de() ? 'Ich habe das Datenmodell und die API entworfen, das Rechtekonzept umgesetzt und die Oberflächen samt Designsystem entwickelt. Auch die Echtzeitkommunikation, Hintergrundjobs, Deployment-Logik und Fehlersuche im Betrieb gehörten zu meinem Aufgabenbereich.' : 'I designed the data model and API, implemented permissions and built the interfaces and design system. My work also covered real-time communication, background jobs, deployment logic and production debugging.' }}</p>
+  </div>
+  <div class="console">
+    <img alt="" src="assets/images/me-and-coffee-480.webp" loading="lazy">
+    <div class="log">
+      <strong>B² / work.log</strong>
+      <details open>
+        <summary>01 / Frontend</summary>
+        <p>{{ de() ? 'Angular, TypeScript und SCSS. Navigation, Statusmeldungen und Fehlerberichte habe ich als gemeinsame Bausteine angelegt.' : 'Angular, TypeScript and SCSS. I built shared navigation, notifications and issue reporting.' }}</p>
+      </details>
+      <details>
+        <summary>02 / Backend</summary>
+        <p>{{ de() ? 'Mit Django REST und PostgreSQL habe ich Auftragsdaten, Importkonflikte und Zugriffsregeln modelliert.' : 'I modelled order data, import conflicts and access rules with Django REST and PostgreSQL.' }}</p>
+      </details>
+      <details>
+        <summary>03 / {{ de() ? 'Betrieb' : 'Operations' }}</summary>
+        <p>{{ de() ? 'Für die Fehlersuche verfolge ich Ereignisse von Daphne und Channels über Redis bis zu den Celery-Workern und ihren Protokollen.' : 'I trace issues through Daphne, Channels, Redis and the Celery worker logs.' }}</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="band"><div class="wrap end">
+  <p class="bp-eyebrow">07 / {{ de() ? 'Ergebnis & Rückblick' : 'Outcome & reflection' }}</p>
+  <h2>{{ de() ? 'Der Auftrag bleibt nachvollziehbar.' : 'The order stays traceable.' }}</h2>
+  <p>{{ de() ? 'Priorität, Teilmengen und Bearbeitungszeit sind direkt am Auftrag sichtbar. Über die Historie lässt sich nachvollziehen, wie der aktuelle Stand entstanden ist.' : 'Priority, partial quantities and processing time are visible on the order. The history shows how it reached its current state.' }}</p>
+  <p>{{ de() ? 'Mit jeder weiteren App wurde eine Frage wichtiger. Welche Information gehört zum Auftrag und welche nur zum jeweiligen Vorgang? Die Auftragsreferenz lässt sich teilen. Ob eine Aufgabe erledigt oder eine Reklamation geprüft ist, entscheidet die jeweilige Anwendung.' : 'Each new app raised the same question. Which data belongs to the order and which belongs to a specific workflow? Apps can share the order reference. Each app decides when a task is complete or a complaint has been reviewed.' }}</p>
+  <details class="reflection">
+    <summary>{{ de() ? 'Was würde ich beim nächsten System zuerst klären?' : 'What would I settle first next time?' }}</summary>
+    <p>{{ de() ? 'Ich würde den zweiten Import bereits beim Entwurf des ersten durchspielen. Was passiert, wenn eine neue Datei die Menge ändert, während eine Teilmenge schon fertig ist? An diesem Fall lässt sich früh festlegen, welche Daten die Datei ändern darf und wann das Team entscheiden muss.' : 'I would design the second import alongside the first one. What if the next file changes the quantity after part of the order is complete? That case helps define which fields the import can change and when the team must decide.' }}</p>
+  </details>
+  <a routerLink="/projects/bentendo"><img alt="" loading="lazy" src="assets/images/project-stack/bentendo-graffiti.png">{{ de() ? 'Nächste Case Study' : 'Next case study' }} / BENTENDO ↗</a>
+</div></section>
